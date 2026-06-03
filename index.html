@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memories Photo Studio &amp; Decor | Bellevue, WA</title>
+  <style>
+    /* ── Reset & Base ─────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: Georgia, 'Times New Roman', serif; background: #ffffff; color: #1a1a1a; line-height: 1.65; }
+
+    /* ── Brand Tokens ─────────────────────────────────────── */
+    :root {
+      --navy: #1F3864;
+      --navy-dark: #142447;
+      --gold: #C49A22;
+      --gold-light: #F0C040;
+      --gold-pale: #FDF7E3;
+      --white: #ffffff;
+      --off-white: #F8F6F0;
+      --gray: #64748B;
+      --gray-light: #E2E8F0;
+      --text: #1E293B;
+    }
+
+    /* ── Typography ───────────────────────────────────────── */
+    h1, h2, h3, h4 { font-family: Georgia, serif; line-height: 1.2; }
+    p, li { font-family: Calibri, Arial, sans-serif; font-size: 1rem; }
+
+    /* ── Utility ──────────────────────────────────────────── */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+    .gold-line { display: block; width: 60px; height: 3px; background: var(--gold); margin: 0.75rem auto 1.5rem; }
+    .gold-line.left { margin-left: 0; }
+    .btn-primary {
+      display: inline-block; background: var(--gold); color: var(--navy-dark);
+      font-family: Calibri, Arial, sans-serif; font-weight: 700; font-size: 1rem;
+      padding: 0.75rem 2rem; border-radius: 4px; text-decoration: none;
+      letter-spacing: 0.03em; transition: background 0.2s;
+    }
+    .btn-primary:hover { background: var(--gold-light); }
+    .btn-outline {
+      display: inline-block; background: transparent; color: var(--white);
+      font-family: Calibri, Arial, sans-serif; font-weight: 700; font-size: 1rem;
+      padding: 0.72rem 1.8rem; border-radius: 4px; text-decoration: none;
+      border: 2px solid var(--gold); letter-spacing: 0.03em; transition: all 0.2s;
+    }
+    .btn-outline:hover { background: var(--gold); color: var(--navy-dark); }
+    section { padding: 5rem 0; }
+
+    /* ── Nav ──────────────────────────────────────────────── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--navy); box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.9rem 1.5rem; max-width: 1100px; margin: 0 auto;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 0.65rem; text-decoration: none; }
+    .nav-logo .camera-icon { font-size: 1.6rem; }
+    .nav-logo-text { display: flex; flex-direction: column; }
+    .nav-logo-text .name { color: var(--white); font-family: Georgia, serif; font-size: 1.1rem; font-weight: bold; line-height: 1; }
+    .nav-logo-text .sub  { color: var(--gold-light); font-family: Calibri, Arial, sans-serif; font-size: 0.72rem; letter-spacing: 0.06em; }
+    .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+    .nav-links a { color: #CBD5E1; font-family: Calibri, Arial, sans-serif; font-size: 0.92rem; text-decoration: none; letter-spacing: 0.02em; transition: color 0.15s; }
+    .nav-links a:hover { color: var(--gold-light); }
+    .nav-cta { padding: 0.45rem 1.2rem; font-size: 0.88rem; }
+
+    /* ── Hero ─────────────────────────────────────────────── */
+    #hero {
+      background: var(--navy);
+      padding: 6rem 0 5rem;
+      position: relative; overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(
+        135deg,
+        rgba(196,154,34,0.04) 0px, rgba(196,154,34,0.04) 1px,
+        transparent 1px, transparent 60px
+      );
+    }
+    .hero-inner { position: relative; display: flex; align-items: center; gap: 3rem; flex-wrap: wrap; }
+    .hero-text { flex: 1 1 320px; }
+    .hero-eyebrow { color: var(--gold-light); font-family: Calibri, Arial, sans-serif; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.6rem; }
+    .hero-title { color: var(--white); font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 0.4rem; }
+    .hero-title span { color: var(--gold-light); }
+    .hero-subtitle { color: #94A3B8; font-family: Calibri, Arial, sans-serif; font-size: 1.1rem; margin-bottom: 2rem; }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .hero-card {
+      flex: 0 0 300px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(196,154,34,0.3);
+      border-radius: 8px; padding: 1.8rem;
+    }
+    .hero-card h3 { color: var(--gold-light); font-size: 1rem; margin-bottom: 1rem; letter-spacing: 0.04em; }
+    .hero-stat-row { display: flex; justify-content: space-between; margin-bottom: 0.8rem; }
+    .hero-stat { text-align: center; }
+    .hero-stat .num { color: var(--white); font-size: 1.6rem; font-weight: bold; display: block; }
+    .hero-stat .lbl { color: #94A3B8; font-family: Calibri, Arial, sans-serif; font-size: 0.78rem; }
+    .hero-divider { border: none; border-top: 1px solid rgba(196,154,34,0.2); margin: 1rem 0; }
+    .hero-address { color: #94A3B8; font-family: Calibri, Arial, sans-serif; font-size: 0.88rem; line-height: 1.6; }
+    .hero-address strong { color: var(--gold-light); }
+
+    /* ── Services ─────────────────────────────────────────── */
+    #services { background: var(--white); }
+    .section-label { text-align: center; color: var(--gold); font-family: Calibri, Arial, sans-serif; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .section-title { text-align: center; color: var(--navy); font-size: clamp(1.5rem, 3vw, 2.2rem); }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+    .service-card {
+      border: 1px solid var(--gray-light); border-radius: 8px; padding: 2rem 1.5rem;
+      transition: box-shadow 0.2s, transform 0.2s;
+      position: relative; overflow: hidden;
+    }
+    .service-card::before {
+      content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%;
+      background: var(--gold);
+    }
+    .service-card:hover { box-shadow: 0 6px 24px rgba(31,56,100,0.1); transform: translateY(-2px); }
+    .service-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+    .service-card h3 { color: var(--navy); font-size: 1.15rem; margin-bottom: 0.5rem; }
+    .service-card p { color: var(--gray); font-size: 0.93rem; margin-bottom: 1rem; }
+    .service-price { color: var(--gold); font-weight: 700; font-family: Calibri, Arial, sans-serif; font-size: 0.92rem; }
+
+    /* ── Pricing ──────────────────────────────────────────── */
+    #pricing { background: var(--off-white); }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-top: 3rem; }
+    .pricing-card {
+      background: var(--white); border-radius: 10px; overflow: hidden;
+      box-shadow: 0 2px 12px rgba(31,56,100,0.08);
+      display: flex; flex-direction: column;
+    }
+    .pricing-card.featured { border: 2px solid var(--gold); }
+    .pricing-header { background: var(--navy); padding: 1.5rem; }
+    .pricing-card.featured .pricing-header { background: var(--gold); }
+    .pricing-header h3 { color: var(--white); font-size: 1.15rem; }
+    .pricing-card.featured .pricing-header h3 { color: var(--navy-dark); }
+    .pricing-header .badge { display: inline-block; background: var(--gold); color: var(--navy-dark); font-family: Calibri, Arial, sans-serif; font-size: 0.72rem; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 3px; margin-top: 0.3rem; letter-spacing: 0.05em; }
+    .pricing-card.featured .pricing-header .badge { background: var(--navy); color: var(--white); }
+    .pricing-body { padding: 1.5rem; flex: 1; }
+    .pricing-body ul { list-style: none; }
+    .pricing-body li { padding: 0.45rem 0; border-bottom: 1px solid var(--gray-light); display: flex; justify-content: space-between; font-family: Calibri, Arial, sans-serif; font-size: 0.92rem; color: var(--text); }
+    .pricing-body li:last-child { border-bottom: none; }
+    .pricing-body li span.price { color: var(--gold); font-weight: 700; white-space: nowrap; margin-left: 0.5rem; }
+
+    /* ── Why Us ───────────────────────────────────────────── */
+    #why { background: var(--white); }
+    .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; margin-top: 3rem; }
+    .why-card { text-align: center; padding: 1.5rem; }
+    .why-icon-wrap { width: 64px; height: 64px; border-radius: 50%; background: var(--gold-pale); border: 2px solid var(--gold); display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.6rem; }
+    .why-card h3 { color: var(--navy); font-size: 1rem; margin-bottom: 0.4rem; }
+    .why-card p { color: var(--gray); font-size: 0.9rem; }
+
+    /* ── About / Location ─────────────────────────────────── */
+    #location { background: var(--off-white); }
+    .location-inner { display: flex; gap: 3rem; flex-wrap: wrap; align-items: flex-start; }
+    .location-text { flex: 1 1 320px; }
+    .location-text h2 { color: var(--navy); font-size: clamp(1.4rem, 2.5vw, 2rem); margin-bottom: 0.3rem; }
+    .location-text p { color: var(--gray); font-size: 0.95rem; margin-bottom: 1.2rem; }
+    .location-text p.addr { color: var(--text); font-size: 1rem; font-style: normal; }
+    .info-row { display: flex; align-items: flex-start; gap: 0.7rem; margin-bottom: 0.8rem; }
+    .info-icon { font-size: 1.2rem; margin-top: 0.1rem; flex-shrink: 0; }
+    .info-row div { font-family: Calibri, Arial, sans-serif; font-size: 0.93rem; color: var(--text); }
+    .info-row div strong { color: var(--navy); display: block; }
+    .location-map {
+      flex: 1 1 320px; min-height: 320px; background: #E8EDF5;
+      border-radius: 10px; overflow: hidden;
+      border: 2px solid var(--gray-light);
+      display: flex; flex-direction: column;
+    }
+    .map-placeholder {
+      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: var(--navy); gap: 0.5rem;
+    }
+    .map-placeholder .map-pin { font-size: 3rem; }
+    .map-placeholder h4 { font-size: 1rem; }
+    .map-placeholder p { font-family: Calibri, Arial, sans-serif; font-size: 0.85rem; color: var(--gray); text-align: center; max-width: 220px; }
+    .map-link {
+      display: block; background: var(--navy); color: var(--white);
+      text-align: center; padding: 0.7rem; font-family: Calibri, Arial, sans-serif;
+      font-size: 0.88rem; text-decoration: none; transition: background 0.15s;
+    }
+    .map-link:hover { background: var(--navy-dark); }
+
+    /* ── Book / CTA ───────────────────────────────────────── */
+    #book {
+      background: var(--navy);
+      text-align: center;
+      padding: 5rem 1.5rem;
+      position: relative; overflow: hidden;
+    }
+    #book::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(196,154,34,0.05) 0px, rgba(196,154,34,0.05) 1px,
+        transparent 1px, transparent 40px
+      );
+    }
+    .book-inner { position: relative; max-width: 680px; margin: 0 auto; }
+    #book h2 { color: var(--white); font-size: clamp(1.6rem, 3vw, 2.4rem); margin-bottom: 0.8rem; }
+    #book p { color: #94A3B8; font-family: Calibri, Arial, sans-serif; font-size: 1.05rem; margin-bottom: 2rem; }
+    .book-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .cta-phone { color: var(--gold-light); font-family: Calibri, Arial, sans-serif; font-size: 1.4rem; font-weight: 700; letter-spacing: 0.04em; margin-top: 2rem; display: block; }
+    .cta-phone small { display: block; color: #64748B; font-size: 0.8rem; font-weight: normal; letter-spacing: 0.02em; }
+
+    /* ── Contact Form ─────────────────────────────────────── */
+    #contact { background: var(--white); }
+    .contact-inner { display: flex; gap: 3rem; flex-wrap: wrap; }
+    .contact-form-wrap { flex: 1 1 320px; }
+    .contact-info-wrap { flex: 0 0 280px; }
+    .contact-form-wrap h2 { color: var(--navy); font-size: 1.6rem; margin-bottom: 0.3rem; }
+    .contact-info-wrap h3 { color: var(--navy); font-size: 1.15rem; margin-bottom: 1.2rem; }
+    form { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem; }
+    label { font-family: Calibri, Arial, sans-serif; font-size: 0.85rem; color: var(--gray); font-weight: 600; letter-spacing: 0.03em; }
+    input, select, textarea {
+      width: 100%; padding: 0.65rem 0.9rem;
+      border: 1px solid var(--gray-light); border-radius: 5px;
+      font-family: Calibri, Arial, sans-serif; font-size: 0.95rem; color: var(--text);
+      transition: border-color 0.15s;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); }
+    textarea { min-height: 120px; resize: vertical; }
+    .form-submit { background: var(--gold); color: var(--navy-dark); border: none; padding: 0.8rem 2rem; border-radius: 5px; font-family: Calibri, Arial, sans-serif; font-weight: 700; font-size: 1rem; cursor: pointer; transition: background 0.2s; }
+    .form-submit:hover { background: var(--gold-light); }
+    .hours-table { width: 100%; border-collapse: collapse; font-family: Calibri, Arial, sans-serif; font-size: 0.9rem; }
+    .hours-table tr { border-bottom: 1px solid var(--gray-light); }
+    .hours-table td { padding: 0.45rem 0; color: var(--text); }
+    .hours-table td:last-child { text-align: right; color: var(--gray); }
+    .hours-table tr.today td { color: var(--navy); font-weight: 700; }
+    .social-links { display: flex; gap: 0.8rem; margin-top: 1.5rem; flex-wrap: wrap; }
+    .social-btn {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: var(--navy); color: var(--white);
+      font-family: Calibri, Arial, sans-serif; font-size: 0.82rem;
+      padding: 0.45rem 1rem; border-radius: 4px; text-decoration: none;
+      transition: background 0.15s;
+    }
+    .social-btn:hover { background: var(--navy-dark); }
+
+    /* ── Footer ───────────────────────────────────────────── */
+    footer { background: var(--navy-dark); padding: 2.5rem 0; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    .footer-brand { color: var(--white); font-family: Georgia, serif; font-size: 1rem; }
+    .footer-brand span { color: var(--gold-light); }
+    .footer-copy { color: #475569; font-family: Calibri, Arial, sans-serif; font-size: 0.8rem; }
+    .footer-links { display: flex; gap: 1.2rem; }
+    .footer-links a { color: #64748B; font-family: Calibri, Arial, sans-serif; font-size: 0.8rem; text-decoration: none; }
+    .footer-links a:hover { color: var(--gold-light); }
+
+    /* ── Responsive ───────────────────────────────────────── */
+    @media (max-width: 700px) {
+      .nav-links { display: none; }
+      .hero-card { display: none; }
+      .location-map { min-height: 220px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════ NAV ══ -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#hero">
+      <span class="camera-icon">📷</span>
+      <div class="nav-logo-text">
+        <span class="name">Memories Photo Studio</span>
+        <span class="sub">& DECOR · BELLEVUE, WA</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#location">Location</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn-primary nav-cta" href="#book">Book Now</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════ HERO ══ -->
+<section id="hero">
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <p class="hero-eyebrow">📍 Factoria Mall · Bellevue, WA 98006</p>
+      <h1 class="hero-title">Where Every Moment<br>Becomes a <span>Memory</span></h1>
+      <p class="hero-subtitle">Professional photography, instant prints, and custom photo gifts — all under one roof at The Marketplace at Factoria.</p>
+      <div class="hero-btns">
+        <a class="btn-primary" href="#book">Book a Session</a>
+        <a class="btn-outline" href="#services">See Services</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>📊 STUDIO AT A GLANCE</h3>
+      <div class="hero-stat-row">
+        <div class="hero-stat">
+          <span class="num">6</span>
+          <span class="lbl">Service Pillars</span>
+        </div>
+        <div class="hero-stat">
+          <span class="num">~60</span>
+          <span class="lbl">Min Same-Day Print</span>
+        </div>
+        <div class="hero-stat">
+          <span class="num">100+</span>
+          <span class="lbl">Gift Products</span>
+        </div>
+      </div>
+      <hr class="hero-divider" />
+      <p class="hero-address">
+        <strong>Memories Photo Studio &amp; Decor</strong><br>
+        The Marketplace at Factoria<br>
+        Bellevue, WA 98006<br><br>
+        <strong>Mon – Fri:</strong> 10 AM – 7 PM<br>
+        <strong>Sat – Sun:</strong> 10 AM – 6 PM
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ SERVICES ══ -->
+<section id="services">
+  <div class="container">
+    <p class="section-label">What We Offer</p>
+    <h2 class="section-title">Four Pillars of Service</h2>
+    <span class="gold-line"></span>
+
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="service-icon">🪪</div>
+        <h3>Official ID Photos</h3>
+        <p>Passport, visa, green card, USCIS, TSA PreCheck, and all government-compliant formats. Printed same-day, guaranteed acceptance or retake free.</p>
+        <span class="service-price">From $18 · Ready in minutes</span>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🎞️</div>
+        <h3>Portrait Sessions</h3>
+        <p>Individuals, families, seniors, maternity, headshots, and graduation portraits. In-studio lighting for timeless, polished results every session.</p>
+        <span class="service-price">From $75 · Packages available</span>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🎉</div>
+        <h3>Event Photography</h3>
+        <p>Corporate events, private parties, school milestones, and community celebrations. On-location coverage plus in-studio follow-up printing.</p>
+        <span class="service-price">From $150 / 2 hrs</span>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🖨️</div>
+        <h3>In-Studio Printing</h3>
+        <p>Professional-grade photo prints (4×6 through 20×30), mounted &amp; laminated display prints, canvas wraps, and specialty media — all printed in-store.</p>
+        <span class="service-price">4×6 from $1.50 · Canvas from $49</span>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🎁</div>
+        <h3>Custom Photo Gifts</h3>
+        <p>Photo mugs, phone cases, photo books, greeting cards, ornaments, calendars, and more. Perfect for birthdays, anniversaries, and holidays.</p>
+        <span class="service-price">From $14.99 per item</span>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">💿</div>
+        <h3>Photo Digitization</h3>
+        <p>Scan old prints, slides, and negatives to high-resolution digital files. Preserve family memories before they fade — includes basic color correction.</p>
+        <span class="service-price">Prints from $0.35/scan · Slides from $0.50</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ PRICING ══ -->
+<section id="pricing">
+  <div class="container">
+    <p class="section-label">Transparent Pricing</p>
+    <h2 class="section-title">No Surprises, Just Great Photos</h2>
+    <span class="gold-line"></span>
+
+    <div class="pricing-grid">
+
+      <div class="pricing-card">
+        <div class="pricing-header">
+          <h3>ID &amp; Passport Photos</h3>
+        </div>
+        <div class="pricing-body">
+          <ul>
+            <li>US Passport (2 prints) <span class="price">$18</span></li>
+            <li>Visa Photo (country-specific) <span class="price">$18</span></li>
+            <li>Green Card / USCIS <span class="price">$18</span></li>
+            <li>Additional Copy Set <span class="price">$6</span></li>
+            <li>Digital File Add-on <span class="price">$5</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pricing-card featured">
+        <div class="pricing-header">
+          <h3>Portrait Sessions</h3>
+          <span class="badge">MOST POPULAR</span>
+        </div>
+        <div class="pricing-body">
+          <ul>
+            <li>Mini Session (15 min) <span class="price">$75</span></li>
+            <li>Standard (30 min + 10 edits) <span class="price">$129</span></li>
+            <li>Family (60 min + 20 edits) <span class="price">$199</span></li>
+            <li>Senior / Graduation <span class="price">$149</span></li>
+            <li>Professional Headshot <span class="price">$99</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pricing-card">
+        <div class="pricing-header">
+          <h3>Prints &amp; Gifts</h3>
+        </div>
+        <div class="pricing-body">
+          <ul>
+            <li>4×6 Print <span class="price">$1.50</span></li>
+            <li>5×7 Print <span class="price">$4.50</span></li>
+            <li>8×10 Print <span class="price">$9.99</span></li>
+            <li>Canvas Wrap (11×14) <span class="price">from $49</span></li>
+            <li>Photo Mug / Gift Item <span class="price">from $14.99</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pricing-card">
+        <div class="pricing-header">
+          <h3>Digitization &amp; Events</h3>
+        </div>
+        <div class="pricing-body">
+          <ul>
+            <li>Print Scan (per image) <span class="price">$0.35</span></li>
+            <li>Slide / Negative Scan <span class="price">$0.50</span></li>
+            <li>Rush USB Delivery <span class="price">+$15</span></li>
+            <li>Event Coverage (2 hrs) <span class="price">from $150</span></li>
+            <li>Event Add'l Hour <span class="price">$65/hr</span></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ WHY US ══ -->
+<section id="why">
+  <div class="container">
+    <p class="section-label">The Memories Difference</p>
+    <h2 class="section-title">Why Bellevue Families Choose Us</h2>
+    <span class="gold-line"></span>
+
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon-wrap">⚡</div>
+        <h3>Same-Day Results</h3>
+        <p>Passport photos in minutes. Portrait prints ready same day. Event photos delivered within 48 hours.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon-wrap">✅</div>
+        <h3>Guaranteed Acceptance</h3>
+        <p>Our ID photos meet all US and international government specifications. Retake free if rejected.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon-wrap">🏬</div>
+        <h3>Convenient Location</h3>
+        <p>Inside Factoria Mall with ample free parking, easily reached from Bellevue, Renton, and Newcastle.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon-wrap">🎨</div>
+        <h3>Studio-Quality Printing</h3>
+        <p>Professional-grade printers and archival inks — not a kiosk. Your memories deserve better than a drugstore machine.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon-wrap">🤝</div>
+        <h3>Local &amp; Personal</h3>
+        <p>Locally owned and operated. We know the Bellevue community and build lasting relationships with every client.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon-wrap">🛍️</div>
+        <h3>One-Stop Shop</h3>
+        <p>Shoot it, print it, gift it — all in one visit. No bouncing between multiple stores or services.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ LOCATION ══ -->
+<section id="location">
+  <div class="container">
+    <div class="location-inner">
+      <div class="location-text">
+        <p class="section-label" style="text-align:left;">Find Us</p>
+        <h2>Conveniently Located in<br>Factoria, Bellevue</h2>
+        <span class="gold-line left"></span>
+
+        <div class="info-row">
+          <span class="info-icon">📍</span>
+          <div>
+            <strong>Address</strong>
+            The Marketplace at Factoria<br>
+            Bellevue, WA 98006
+          </div>
+        </div>
+        <div class="info-row">
+          <span class="info-icon">🕐</span>
+          <div>
+            <strong>Hours</strong>
+            Mon – Fri: 10:00 AM – 7:00 PM<br>
+            Sat – Sun: 10:00 AM – 6:00 PM<br>
+            <em style="color:var(--gray);font-size:0.85rem;">Holiday hours may vary</em>
+          </div>
+        </div>
+        <div class="info-row">
+          <span class="info-icon">🚗</span>
+          <div>
+            <strong>Parking</strong>
+            Free surface lot available throughout the mall property
+          </div>
+        </div>
+        <div class="info-row">
+          <span class="info-icon">🚌</span>
+          <div>
+            <strong>Transit</strong>
+            King County Metro routes serve SE 38th St &amp; 128th Ave SE nearby
+          </div>
+        </div>
+
+        <div style="margin-top:1.5rem;">
+          <a class="btn-primary" href="https://maps.google.com?q=The+Marketplace+at+Factoria+Bellevue+WA+98006" target="_blank" rel="noopener">Get Directions →</a>
+        </div>
+      </div>
+
+      <div class="location-map">
+        <div class="map-placeholder">
+          <span class="map-pin">📌</span>
+          <h4>Memories Photo Studio &amp; Decor</h4>
+          <p>The Marketplace at Factoria<br>Bellevue, WA 98006</p>
+        </div>
+        <a class="map-link" href="https://maps.google.com?q=The+Marketplace+at+Factoria+Bellevue+WA+98006" target="_blank" rel="noopener">
+          Open in Google Maps ↗
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ BOOK CTA ══ -->
+<section id="book">
+  <div class="book-inner">
+    <h2>Ready to Create Lasting Memories?</h2>
+    <p>Walk in anytime — or book ahead for portraits and events to guarantee your preferred time slot.</p>
+    <div class="book-btns">
+      <a class="btn-primary" href="#contact">Send a Message</a>
+      <a class="btn-outline" href="tel:+14255550100">Call Us</a>
+    </div>
+    <span class="cta-phone">
+      (425) 555-0100
+      <small>Walk-ins welcome · No appointment needed for passport photos</small>
+    </span>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ CONTACT ══ -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner">
+
+      <div class="contact-form-wrap">
+        <p class="section-label" style="text-align:left;">Get in Touch</p>
+        <h2>Book a Session or Ask a Question</h2>
+        <span class="gold-line left"></span>
+
+        <form onsubmit="handleSubmit(event)">
+          <div>
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="Jane Smith" required />
+          </div>
+          <div>
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="jane@email.com" required />
+          </div>
+          <div>
+            <label for="phone">Phone (optional)</label>
+            <input type="tel" id="phone" placeholder="(425) 000-0000" />
+          </div>
+          <div>
+            <label for="service">Service Interested In</label>
+            <select id="service">
+              <option value="">Select a service…</option>
+              <option>Passport / ID Photo</option>
+              <option>Portrait Session</option>
+              <option>Family Session</option>
+              <option>Senior / Graduation</option>
+              <option>Professional Headshot</option>
+              <option>Event Photography</option>
+              <option>Custom Photo Gifts</option>
+              <option>Photo Prints</option>
+              <option>Photo Digitization</option>
+              <option>Other / General Question</option>
+            </select>
+          </div>
+          <div>
+            <label for="message">Message</label>
+            <textarea id="message" placeholder="Tell us about your session, preferred date, or any questions…"></textarea>
+          </div>
+          <button type="submit" class="form-submit">Send Message →</button>
+        </form>
+        <div id="form-success" style="display:none; margin-top:1rem; padding:1rem; background:var(--gold-pale); border:1px solid var(--gold); border-radius:5px; font-family:Calibri,Arial,sans-serif; color:var(--navy);">
+          ✅ Thank you! We'll be in touch within one business day.
+        </div>
+      </div>
+
+      <div class="contact-info-wrap">
+        <h3>Studio Hours</h3>
+        <table class="hours-table">
+          <tbody id="hours-table">
+            <tr><td>Monday</td><td>10:00 AM – 7:00 PM</td></tr>
+            <tr><td>Tuesday</td><td>10:00 AM – 7:00 PM</td></tr>
+            <tr><td>Wednesday</td><td>10:00 AM – 7:00 PM</td></tr>
+            <tr><td>Thursday</td><td>10:00 AM – 7:00 PM</td></tr>
+            <tr><td>Friday</td><td>10:00 AM – 7:00 PM</td></tr>
+            <tr><td>Saturday</td><td>10:00 AM – 6:00 PM</td></tr>
+            <tr><td>Sunday</td><td>10:00 AM – 6:00 PM</td></tr>
+          </tbody>
+        </table>
+
+        <div style="margin-top:2rem;">
+          <h3>Contact Info</h3>
+          <div style="margin-top:1rem; display:flex; flex-direction:column; gap:0.6rem;">
+            <div class="info-row">
+              <span class="info-icon">📞</span>
+              <div style="font-family:Calibri,Arial,sans-serif;font-size:0.93rem;color:var(--text);">
+                <strong style="color:var(--navy);display:block;">Phone</strong>
+                (425) 555-0100
+              </div>
+            </div>
+            <div class="info-row">
+              <span class="info-icon">✉️</span>
+              <div style="font-family:Calibri,Arial,sans-serif;font-size:0.93rem;color:var(--text);">
+                <strong style="color:var(--navy);display:block;">Email</strong>
+                hello@memoriesphoto.studio
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:2rem;">
+          <h3>Follow Us</h3>
+          <div class="social-links">
+            <a class="social-btn" href="#" target="_blank">📸 Instagram</a>
+            <a class="social-btn" href="#" target="_blank">👍 Facebook</a>
+            <a class="social-btn" href="#" target="_blank">⭐ Yelp</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ FOOTER ══ -->
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-brand">Memories Photo Studio <span>&amp; Decor</span><br>
+      <span style="color:#475569;font-family:Calibri,Arial,sans-serif;font-size:0.8rem;font-weight:normal;">The Marketplace at Factoria · Bellevue, WA 98006</span>
+    </div>
+    <div class="footer-links">
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer-copy">© 2025 Memories Photo Studio &amp; Decor. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  // Highlight today's row in hours table
+  (function() {
+    const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    const today = days[new Date().getDay()];
+    const rows = document.querySelectorAll('#hours-table tr');
+    rows.forEach(r => { if(r.cells[0].textContent === today) r.classList.add('today'); });
+  })();
+
+  // Form submit mock
+  function handleSubmit(e) {
+    e.preventDefault();
+    document.getElementById('form-success').style.display = 'block';
+    e.target.reset();
+    e.target.style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
